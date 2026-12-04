@@ -133,3 +133,23 @@ def get_dealers_by_state(request, state):
         "count": len(matching_dealers),
         "dealers": matching_dealers,
     }, status=200)
+
+
+# Demonstration car make/model data for the get-all-car-makes task.
+# Replace this fixture with the project's database/API data when available.
+DEMO_CAR_MAKES = [
+    {"id": 1, "name": "Toyota", "models": ["Camry", "Corolla", "Prius", "RAV4"]},
+    {"id": 2, "name": "Honda", "models": ["Accord", "Civic", "CR-V", "Pilot"]},
+    {"id": 3, "name": "Ford", "models": ["F-150", "Escape", "Explorer", "Mustang"]},
+    {"id": 4, "name": "BMW", "models": ["3 Series", "5 Series", "X3", "X5"]},
+]
+
+
+def get_all_car_makes(request):
+    if request.method != "GET":
+        return JsonResponse({"detail": "Use GET to retrieve car makes and models."}, status=405)
+
+    return JsonResponse({
+        "count": len(DEMO_CAR_MAKES),
+        "car_makes": DEMO_CAR_MAKES,
+    }, status=200)
