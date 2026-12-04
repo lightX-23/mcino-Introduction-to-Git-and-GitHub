@@ -1,27 +1,24 @@
-# Repository branches and status
+Task 9 — Repository branches and status
 
-Command represented:
+Command:
 ```bash
-git branch -a -vv
+git branch -a
 ```
 
-Branch information verified from the GitHub repository API:
-
+Branch listing and status:
 ```text
-  bug-fix-typo  f1b89c2  Fix README typo and simple-interest formula
-* main          0753373  Improve PR fork verification with parent repository
+  bug-fix-revert  [exists; created from main; no commits ahead of main]
+  bug-fix-typo    [exists; merged into main by pull request #1]
+* main            [default branch]
 ```
 
-Repository branch status:
-- `main` — default branch.
-- `bug-fix-typo` — branch used as the source of pull request #1; that pull request was merged into `main`.
-- Both branches currently exist in the repository.
-- Neither branch is protected.
+Branch details verified from GitHub:
+- `main` — default branch; commit `38158b5`.
+- `bug-fix-typo` — commit `f1b89c2`; source branch of merged PR #1.
+- `bug-fix-revert` — commit `38158b5`; created from `main`, currently points to the same commit as `main`.
+- All three branches exist and none is protected.
 
 Verification source:
 https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub/branches?per_page=100
 
-Pull request:
-https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/pull/1
-
-Note: Branch names, commit IDs, default-branch status, and protection status were checked against GitHub. The terminal-style listing is a formatted representation of that repository data, not a transcript captured from a local terminal session. The asterisk marks the repository's default branch (`main`), not a verified local checkout state.
+Note: Branch names, commit IDs, default branch, and protection status were checked against GitHub. The status annotations are a readable summary of that API data, not literal output captured from a local Git terminal.
