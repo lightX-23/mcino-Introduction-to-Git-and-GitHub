@@ -44,3 +44,37 @@ def logout_user(request):
 
     logout(request)
     return JsonResponse({"detail": "Logout successful."}, status=200)
+
+
+# Demonstration review data. Replace this fixture with the project's Dealer/Review
+# database models when those models are available.
+DEMO_DEALER_REVIEWS = {
+    1: [
+        {
+            "review_id": 1,
+            "dealer_id": 1,
+            "reviewer": "Alex",
+            "rating": 5,
+            "comment": "Helpful staff and a smooth buying experience.",
+        },
+        {
+            "review_id": 2,
+            "dealer_id": 1,
+            "reviewer": "Jamie",
+            "rating": 4,
+            "comment": "Good service and clear communication.",
+        },
+    ],
+}
+
+
+def get_dealer_reviews(request, dealer_id):
+    if request.method != "GET":
+        return JsonResponse({"detail": "Use GET to retrieve dealer reviews."}, status=405)
+
+    reviews = DEMO_DEALER_REVIEWS.get(dealer_id, [])
+    return JsonResponse({
+        "dealer_id": dealer_id,
+        "count": len(reviews),
+        "reviews": reviews,
+    }, status=200)
