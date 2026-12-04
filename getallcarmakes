@@ -1,0 +1,46 @@
+Tasks 14 and 15 — Get all car makes and models
+
+This example calls the Django endpoint that returns all available car makes and their models.
+
+cURL command (run from PowerShell or a terminal):
+
+curl -i http://127.0.0.1:8000/car-makes/
+
+Expected output (illustrative; this is not a captured runtime response):
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "count": 4,
+  "car_makes": [
+    {
+      "id": 1,
+      "name": "Toyota",
+      "models": ["Camry", "Corolla", "Prius", "RAV4"]
+    },
+    {
+      "id": 2,
+      "name": "Honda",
+      "models": ["Accord", "Civic", "CR-V", "Pilot"]
+    },
+    {
+      "id": 3,
+      "name": "Ford",
+      "models": ["F-150", "Escape", "Explorer", "Mustang"]
+    },
+    {
+      "id": 4,
+      "name": "BMW",
+      "models": ["3 Series", "5 Series", "X3", "X5"]
+    }
+  ]
+}
+
+Note:
+- Start the Django server before running the command:
+  cd django_project
+  python manage.py runserver
+- The endpoint is GET /car-makes/.
+- The response currently uses demonstration data stored in DEMO_CAR_MAKES in config/views.py. It is not retrieved from a production database or external car API.
+- Replace the demonstration fixture with the project's actual car-make data if your course project provides one.
