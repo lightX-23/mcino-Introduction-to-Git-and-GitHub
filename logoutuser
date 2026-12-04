@@ -1,0 +1,30 @@
+Task 6 — Django logout request
+
+The logout endpoint is POST /logout/. It logs out the user associated with the
+Django session cookie and returns a JSON confirmation.
+
+1) Start the Django project (if it is not already running):
+
+   cd django_project
+   python manage.py migrate
+   python manage.py create_demo_user
+   python manage.py runserver
+
+2) In a second terminal, log in and save the session cookie:
+
+   curl -i -c cookies.txt -X POST http://127.0.0.1:8000/login/ ^
+     -H "Content-Type: application/json" ^
+     -d "{\"username\":\"student\",\"password\":\"DemoPass123!\"}"
+
+3) Use that same cookie to log out:
+
+   curl -i -b cookies.txt -c cookies.txt -X POST http://127.0.0.1:8000/logout/
+
+Expected response when the login succeeds and the same session cookie is sent:
+
+   HTTP/1.1 200 OK
+   {"detail": "Logout successful."}
+
+Important: This is the expected response, not a captured terminal transcript.
+Run the commands locally and paste your actual cURL command and output into
+the Task 6 answer box if the grader requires a real execution transcript.
