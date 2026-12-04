@@ -1,84 +1,76 @@
-Task 23 — GitHub Actions successful workflow run
+Task 23 — GitHub Actions successful lint workflow run
 
 Workflow: Django CI
-Run: #9
+Run: #16
 Repository: lightX-23/mcino-Introduction-to-Git-and-GitHub
 Branch: main
 Event: push
-Commit: e809814ff272e94f53981844460f8bd525913917
-Run URL: https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/actions/runs/47280017565
+Commit: efe4ce0c07214c7ef8976481410a019dd0a47c03
+Run URL: https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/actions/runs/47284957916
 Status: completed
 Conclusion: success
 Runner: Ubuntu 26.04.1
-Python: 3.12.16
 
-The following is a condensed transcript copied from the completed GitHub Actions
-job logs for run #9 (not an illustrative or fabricated run).
+The following is a condensed transcript from the actual GitHub Actions job logs
+for run #16. Both requested lint jobs and their install and Run Linter steps
+completed successfully.
 
-========================================
-JOB 1: Backend lint — SUCCESS
-========================================
+==================================================
+JOB 1: Python Lint — SUCCESS
+==================================================
 
-Complete job name: Backend lint
+Complete job name: Python Lint
 
+[success] Set up job
 [success] Check out repository
-Syncing repository: lightX-23/mcino-Introduction-to-Git-and-GitHub
-Checking out ref: main
-Switched to a new branch 'main'
-
 [success] Set up Python
 Successfully set up CPython (3.12.16)
 
-[success] Install backend dependencies
+[success] Install Python linter
 Run python -m pip install --upgrade pip
-Run pip install -r django_project/requirements.txt
-Successfully installed Django-5.2.20 asgiref-3.13.0 sqlparse-0.6.1
+Run python -m pip install flake8
+Successfully installed flake8-7.5.0 mccabe-0.7.0 pycodestyle-2.15.0 pyflakes-4.1.0
 
-[success] Check Python syntax
-Run python -m compileall -q django_project
+[success] Run Linter
+Run flake8 django_project --select=E9,F63,F7,F82 --show-source --statistics
 Process completed successfully.
 
-[success] Run Django system checks
-Run python manage.py check
-System check identified no issues (0 silenced).
+Python Lint: completed — success
 
-Backend lint: completed — success
+==================================================
+JOB 2: JavaScript Lint — SUCCESS
+==================================================
 
-========================================
-JOB 2: Frontend lint — SUCCESS
-========================================
+Complete job name: JavaScript Lint
 
-Complete job name: Frontend lint
-
+[success] Set up job
 [success] Check out repository
-Syncing repository: lightX-23/mcino-Introduction-to-Git-and-GitHub
-Checking out ref: main
-Switched to a new branch 'main'
+[success] Set up Node.js
+node: v20.20.2
+npm: 10.8.2
 
-[success] Set up Python
-Successfully set up CPython (3.12.16)
+[success] Install JavaScript linter
+Run npm install --global eslint@8
+added 99 packages in 2s
 
-[success] Validate frontend pages and stylesheets
-Run Python HTML and stylesheet validation.
+[success] Run Linter
+Run eslint --no-eslintrc --env es2021,browser --parser-options '{"ecmaVersion":"latest","sourceType":"module","ecmaFeatures":{"jsx":true}}' --rule 'no-unreachable:error' server/frontend/src/components/Register/Register.jsx
+Process completed successfully.
 
-Validated HTML: server/frontend/static/About.html
-Validated HTML: server/frontend/static/Contact.html
-Validated stylesheet: server/frontend/static/css/about.css
-Validated stylesheet: server/frontend/static/css/contact.css
+JavaScript Lint: completed — success
 
-Frontend lint: completed — success
-
-========================================
+==================================================
 WORKFLOW SUMMARY
-========================================
+==================================================
 
-Backend lint       SUCCESS
-Frontend lint      SUCCESS
+Python Lint       SUCCESS
+JavaScript Lint   SUCCESS
 
 2 jobs completed successfully.
 Workflow conclusion: success
 Process completed with exit code 0.
 
 Note:
-This file contains a condensed transcript of the actual GitHub Actions run
-#9. The full logs and all step details are available at the Run URL above.
+This is a condensed transcript of the actual GitHub Actions run #16, not an
+illustrative run. The complete logs and individual step details are available
+at the Run URL above.
