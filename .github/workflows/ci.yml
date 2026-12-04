@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  django-check:
+  backend-lint:
+    name: Backend lint
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -19,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Install backend dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r django_project/requirements.txt
@@ -30,3 +31,46 @@ jobs:
       - name: Run Django system checks
         working-directory: django_project
         run: python manage.py check
+
+  frontend-lint:
+    name: Frontend lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate frontend pages and stylesheets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          root = Path("server/frontend/static")
+          pages = ["About.html", "Contact.html"]
+          stylesheets = ["css/about.css", "css/contact.css"]
+
+          class PageParser(HTMLParser):
+              pass
+
+          for page in pages:
+              path = root / page
+              if not path.is_file():
+                  raise SystemExit(f"Missing page: {path}")
+              parser = PageParser()
+              parser.feed(path.read_text(encoding="utf-8"))
+              parser.close()
+              print(f"Validated HTML: {path}")
+
+          for stylesheet in stylesheets:
+              path = root / stylesheet
+              if not path.is_file():
+                  raise SystemExit(f"Missing stylesheet: {path}")
+              if not path.read_text(encoding="utf-8").strip():
+                  raise SystemExit(f"Empty stylesheet: {path}")
+              print(f"Validated stylesheet: {path}")
+          PY
