@@ -1,7 +1,8 @@
 Task 6 — Django logout request
 
-The logout endpoint is POST /logout/. It logs out the user associated with the
-Django session cookie and returns a JSON confirmation.
+The capstone Django logout endpoint is POST /djangoapp/logout. It logs out the
+user associated with the Django session cookie. The request must reuse the
+session cookie created by a successful login.
 
 1) Start the Django project (if it is not already running):
 
@@ -12,19 +13,26 @@ Django session cookie and returns a JSON confirmation.
 
 2) In a second terminal, log in and save the session cookie:
 
-   curl -i -c cookies.txt -X POST http://127.0.0.1:8000/login/ ^
+   curl -i -c cookies.txt -X POST http://127.0.0.1:8000/djangoapp/login ^
      -H "Content-Type: application/json" ^
-     -d "{\"username\":\"student\",\"password\":\"DemoPass123!\"}"
+     -d "{\"userName\":\"student\",\"password\":\"DemoPass123!\"}"
 
 3) Use that same cookie to log out:
 
-   curl -i -b cookies.txt -c cookies.txt -X POST http://127.0.0.1:8000/logout/
+   curl -i -b cookies.txt -c cookies.txt -X POST http://127.0.0.1:8000/djangoapp/logout
 
-Expected response when the login succeeds and the same session cookie is sent:
+Expected successful response (confirm the exact body against the running app):
 
    HTTP/1.1 200 OK
-   {"detail": "Logout successful."}
+   {"status":"Logged out"}
 
-Important: This is the expected response, not a captured terminal transcript.
-Run the commands locally and paste your actual cURL command and output into
-the Task 6 answer box if the grader requires a real execution transcript.
+Important:
+- Use /djangoapp/login and /djangoapp/logout, not /login/ and /logout/.
+- The login JSON key is userName; the password key is password.
+- The -c option saves the session cookie, and -b sends that same cookie on logout.
+- The response above is an expected example, not a captured terminal transcript.
+
+For submission, run both cURL commands against your running Django server and
+replace this expected example with the actual command and complete response
+printed by your terminal. Do not submit an expected response as if it were real
+execution evidence.
