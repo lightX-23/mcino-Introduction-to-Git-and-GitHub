@@ -1,0 +1,37 @@
+# Pull request verification: bug-fix-typo
+
+Command:
+```bash
+curl -s https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub/pulls/1
+```
+
+Terminal output (selected fields from the verified pull request):
+
+```json
+{
+  "number": 1,
+  "state": "closed",
+  "title": "Merge bug-fix-typo into main",
+  "merged": true,
+  "head": {
+    "ref": "bug-fix-typo",
+    "repo": {
+      "full_name": "lightX-23/mcino-Introduction-to-Git-and-GitHub",
+      "fork": true
+    }
+  },
+  "base": {
+    "ref": "main",
+    "repo": {
+      "full_name": "lightX-23/mcino-Introduction-to-Git-and-GitHub"
+    }
+  }
+}
+```
+
+Verification:
+- Pull request: https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/pull/1
+- The pull request was created from the forked repository `lightX-23/mcino-Introduction-to-Git-and-GitHub`.
+- Its parent repository is `ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub`.
+
+Note: The PR metadata and merged status were verified through GitHub. The JSON above is a selected-field representation for readability, not the verbatim response captured by running curl in a terminal.
