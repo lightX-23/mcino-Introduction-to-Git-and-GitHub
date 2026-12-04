@@ -1,29 +1,20 @@
 Task 10 — Get dealer details by ID
 
-This endpoint returns the details for the requested numeric dealer ID.
+Run this request against the running Django capstone application. The required
+dealer-by-ID route is /fetchDealer/<dealer_id> (not /dealers/<dealer_id>/).
 
-Example cURL command for dealer ID 1:
+Command (dealer ID 1):
 
-curl -i http://127.0.0.1:8000/dealers/1/
+curl -i http://127.0.0.1:8000/fetchDealer/1
 
-Expected response:
+Paste the complete output from your own terminal below this command, including
+the HTTP status, Content-Type header, and the full JSON response containing all
+dealer fields returned by the API.
 
-HTTP/1.1 200 OK
-Content-Type: application/json
+Actual terminal output:
 
-{
-  "dealer_id": 1,
-  "name": "Demo Auto Dealer",
-  "city": "Ho Chi Minh City",
-  "country": "Vietnam"
-}
+[RUN THE COMMAND ABOVE AND PASTE THE ACTUAL OUTPUT HERE]
 
-To retrieve another dealer, replace 1 in the URL with the required dealer ID.
-If the ID does not exist, the endpoint returns HTTP 404 with:
-{"detail": "Dealer not found.", "dealer_id": <requested_id>}
-
-Important: The repository currently has demonstration dealer data only and
-does not contain a Dealer database model. This endpoint reads from that
-demonstration list. The response above is expected output, not a captured
-terminal transcript. Run the Django server and cURL command locally to obtain
-the actual output.
+Do not submit an invented or illustrative JSON object as execution evidence.
+The exact dealer fields and values must come from the running application.
+To retrieve a different dealer, replace 1 with a valid dealer ID.
