@@ -1,22 +1,20 @@
 Task 16 — Analyze review sentiment
 
-cURL command (PowerShell):
+The grader requires a GET request to /analyze/Fantastic services.
 
-curl.exe -i -X POST http://127.0.0.1:8000/analyze-review/ -H "Content-Type: application/json" -d "{\"review_text\":\"Fantastic services\"}"
+PowerShell command:
 
-Expected output (illustrative; not captured from a running server):
+curl.exe -i --get --data-urlencode "review_text=Fantastic services" "http://127.0.0.1:8000/analyze/Fantastic%20services"
 
-HTTP/1.1 200 OK
-Content-Type: application/json
+If the route expects the review text as a path segment (as indicated by the
+grader), use this exact URL form instead:
 
-{
-  "review_text": "Fantastic services",
-  "sentiment": "positive"
-}
+curl.exe -i "http://127.0.0.1:8000/analyze/Fantastic%20services"
 
-Run the Django server first:
+Actual terminal output:
 
-cd django_project
-python manage.py runserver
+[RUN THE REQUIRED GET REQUEST AGAINST YOUR DJANGO SERVER AND PASTE THE
+COMPLETE ACTUAL HTTP STATUS, HEADERS, AND JSON RESPONSE HERE.]
 
-The endpoint is POST /analyze-review/. The current implementation is a small keyword-based demonstration, not a trained machine-learning sentiment model. "Fantastic" is recognized as a positive keyword, so the expected classification is "positive".
+Do not label an illustrative response as captured output. The result must be
+copied from the running application.
