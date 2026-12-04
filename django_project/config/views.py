@@ -100,3 +100,20 @@ def get_all_dealers(request):
         "count": len(DEMO_DEALERS),
         "dealers": DEMO_DEALERS,
     }, status=200)
+
+
+def get_dealer_by_id(request, dealer_id):
+    if request.method != "GET":
+        return JsonResponse({"detail": "Use GET to retrieve dealer details."}, status=405)
+
+    dealer = next(
+        (item for item in DEMO_DEALERS if item["dealer_id"] == dealer_id),
+        None,
+    )
+    if dealer is None:
+        return JsonResponse(
+            {"detail": "Dealer not found.", "dealer_id": dealer_id},
+            status=404,
+        )
+
+    return JsonResponse(dealer, status=200)
