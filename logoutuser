@@ -1,14 +1,13 @@
 Task 6 — Django logout request
 
-The capstone Django logout endpoint is POST /djangoapp/logout. It logs out the
-user associated with the Django session cookie. The request must reuse the
-session cookie created by a successful login.
+The capstone grader requires a GET request to /djangoapp/logout. Send the
+session cookie from the logged-in user so the application can clear that
+session.
 
-1) Start the Django project (if it is not already running):
+1) Start the Django project:
 
    cd django_project
    python manage.py migrate
-   python manage.py create_demo_user
    python manage.py runserver
 
 2) In a second terminal, log in and save the session cookie:
@@ -17,22 +16,25 @@ session cookie created by a successful login.
      -H "Content-Type: application/json" ^
      -d "{\"userName\":\"student\",\"password\":\"DemoPass123!\"}"
 
-3) Use that same cookie to log out:
+3) Send the required GET logout request using the same cookie:
 
-   curl -i -b cookies.txt -c cookies.txt -X POST http://127.0.0.1:8000/djangoapp/logout
+   curl -i -b cookies.txt http://127.0.0.1:8000/djangoapp/logout
 
-Expected successful response (confirm the exact body against the running app):
+Expected response body required by the grader:
+
+   {"userName": ""}
+
+Expected successful HTTP status (verify against the running application):
 
    HTTP/1.1 200 OK
-   {"status":"Logged out"}
 
 Important:
-- Use /djangoapp/login and /djangoapp/logout, not /login/ and /logout/.
-- The login JSON key is userName; the password key is password.
-- The -c option saves the session cookie, and -b sends that same cookie on logout.
+- The grader specifically requires GET /djangoapp/logout, not POST.
+- Use -b cookies.txt to send the session cookie created by the login request.
+- The response body must show an empty userName value: {"userName": ""}.
 - The response above is an expected example, not a captured terminal transcript.
 
-For submission, run both cURL commands against your running Django server and
-replace this expected example with the actual command and complete response
-printed by your terminal. Do not submit an expected response as if it were real
-execution evidence.
+For submission, run the login request and GET logout request against your running
+Django server. Replace the expected response with the actual HTTP status,
+headers, and JSON body printed by your terminal. Do not submit an expected
+response as if it were real execution evidence.
