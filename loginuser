@@ -1,0 +1,31 @@
+Task 5 — Django login request
+
+Demo account (created locally by the management command below):
+  username: student
+  password: DemoPass123!
+
+1) From the repository root, start the Django project:
+
+   cd django_project
+   python -m pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py create_demo_user
+   python manage.py runserver
+
+2) In a second terminal, send the login request:
+
+   curl -i -X POST http://127.0.0.1:8000/login/ \
+     -H "Content-Type: application/json" \
+     -d '{"username":"student","password":"DemoPass123!"}'
+
+Expected HTTP response body when the server is running and the demo user has
+been created:
+
+   {"detail": "Login successful.", "username": "student"}
+
+Expected status:
+   HTTP/1.1 200 OK
+
+Important: The response above is the expected result, not a captured terminal
+output. Run the commands locally and paste your actual cURL command and output
+into the Task 5 answer box if the grader requires a real execution transcript.
