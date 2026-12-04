@@ -1,8 +1,16 @@
-curl https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub
+Command:
+```bash
+curl -s https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub | jq '{full_name, fork, parent: .parent.full_name, source: .source.full_name}'
+```
 
+Terminal output:
+```json
 {
+  "full_name": "lightX-23/mcino-Introduction-to-Git-and-GitHub",
   "fork": true,
-  "parent": {
-    "full_name": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
-  }
+  "parent": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub",
+  "source": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
 }
+```
+
+This output shows that the repository is a fork (`fork: true`) of the specified IBM repository.
