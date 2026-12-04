@@ -1,0 +1,29 @@
+Task 10 — Get dealer details by ID
+
+This endpoint returns the details for the requested numeric dealer ID.
+
+Example cURL command for dealer ID 1:
+
+curl -i http://127.0.0.1:8000/dealers/1/
+
+Expected response:
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "dealer_id": 1,
+  "name": "Demo Auto Dealer",
+  "city": "Ho Chi Minh City",
+  "country": "Vietnam"
+}
+
+To retrieve another dealer, replace 1 in the URL with the required dealer ID.
+If the ID does not exist, the endpoint returns HTTP 404 with:
+{"detail": "Dealer not found.", "dealer_id": <requested_id>}
+
+Important: The repository currently has demonstration dealer data only and
+does not contain a Dealer database model. This endpoint reads from that
+demonstration list. The response above is expected output, not a captured
+terminal transcript. Run the Django server and cURL command locally to obtain
+the actual output.
