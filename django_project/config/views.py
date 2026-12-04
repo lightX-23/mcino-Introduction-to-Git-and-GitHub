@@ -1,6 +1,6 @@
 import json
 
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
@@ -31,3 +31,16 @@ def login_user(request):
         "detail": "Login successful.",
         "username": user.get_username(),
     }, status=200)
+
+
+
+@csrf_exempt
+def logout_user(request):
+    if request.method != "POST":
+        return JsonResponse({"detail": "Use POST to log out."}, status=405)
+
+    if not request.user.is_authenticated:
+        return JsonResponse({"detail": "No authenticated user session."}, status=401)
+
+    logout(request)
+    return JsonResponse({"detail": "Logout successful."}, status=200)
