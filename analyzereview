@@ -1,0 +1,22 @@
+Task 16 — Analyze review sentiment
+
+cURL command (PowerShell):
+
+curl.exe -i -X POST http://127.0.0.1:8000/analyze-review/ -H "Content-Type: application/json" -d "{\"review_text\":\"Fantastic services\"}"
+
+Expected output (illustrative; not captured from a running server):
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "review_text": "Fantastic services",
+  "sentiment": "positive"
+}
+
+Run the Django server first:
+
+cd django_project
+python manage.py runserver
+
+The endpoint is POST /analyze-review/. The current implementation is a small keyword-based demonstration, not a trained machine-learning sentiment model. "Fantastic" is recognized as a positive keyword, so the expected classification is "positive".
