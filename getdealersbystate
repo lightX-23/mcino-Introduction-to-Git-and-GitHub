@@ -1,0 +1,19 @@
+Task 11 — Get dealers by state (Kansas)
+
+Required GET endpoint: /fetchDealers/<state>
+
+Run this command against the running Django application:
+
+curl -i http://127.0.0.1:8000/fetchDealers/Kansas
+
+Paste the complete output from your own terminal below, including the HTTP
+status, Content-Type header, and the actual JSON response with every dealer
+record and all fields returned by the API.
+
+Actual terminal output:
+
+[RUN THE COMMAND ABOVE AND PASTE THE ACTUAL OUTPUT HERE]
+
+Do not use the illustrative Kansas response from an earlier draft as captured
+evidence. The dealer records and values must be copied from the running API.
+To query another state, replace Kansas with the state name in the URL.
