@@ -1,0 +1,34 @@
+Task 11 — Get dealers by state (Kansas)
+
+cURL command:
+
+curl -i http://127.0.0.1:8000/dealers/state/Kansas/
+
+Expected response:
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "state": "Kansas",
+  "count": 1,
+  "dealers": [
+    {
+      "dealer_id": 1,
+      "name": "Demo Auto Dealer",
+      "city": "Topeka",
+      "state": "Kansas",
+      "country": "USA"
+    }
+  ]
+}
+
+The state filter is case-insensitive. Replace Kansas in the URL with another
+state name to query a different state.
+
+Important: The repository does not currently contain a Dealer database model.
+This endpoint filters a single demonstration dealer record configured for
+Topeka, Kansas. The response above is expected output, not a captured terminal
+transcript. Run the Django server and cURL command locally to obtain actual
+terminal output. Real dealer results require connecting this endpoint to the
+application's dealer database.
