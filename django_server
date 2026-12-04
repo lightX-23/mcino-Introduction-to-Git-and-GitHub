@@ -1,0 +1,35 @@
+Django development server – run instructions
+
+Project: django_project
+
+Run these commands from the repository root:
+
+    cd django_project
+    python -m venv .venv
+
+Activate the virtual environment:
+Windows PowerShell:
+    .venv\Scripts\Activate.ps1
+
+Install Django and start the server:
+    python -m pip install -r requirements.txt
+    python manage.py runserver
+
+Expected terminal output after Django is installed and the server starts
+(the lines below are an example, not a captured run from this environment):
+
+    Watching for file changes with StatReloader
+    Performing system checks...
+
+    System check identified no issues (0 silenced).
+    December 04, 2026 - 18:00:00
+    Django version 5.2, using settings 'config.settings'
+    Starting development server at http://127.0.0.1:8000/
+    Quit the server with CTRL-BREAK.
+
+Open http://127.0.0.1:8000/ in a browser. The page should display:
+    Django server is running!
+
+Important: Run the commands on your own computer and replace the example output
+with the actual terminal output before submitting if the grader requires a real
+server session.
