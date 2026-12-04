@@ -78,3 +78,25 @@ def get_dealer_reviews(request, dealer_id):
         "count": len(reviews),
         "reviews": reviews,
     }, status=200)
+
+
+# Demonstration dealer data. Replace this fixture with Dealer.objects.all()
+# once the application's Dealer database model is added.
+DEMO_DEALERS = [
+    {
+        "dealer_id": 1,
+        "name": "Demo Auto Dealer",
+        "city": "Ho Chi Minh City",
+        "country": "Vietnam",
+    },
+]
+
+
+def get_all_dealers(request):
+    if request.method != "GET":
+        return JsonResponse({"detail": "Use GET to retrieve dealers."}, status=405)
+
+    return JsonResponse({
+        "count": len(DEMO_DEALERS),
+        "dealers": DEMO_DEALERS,
+    }, status=200)
