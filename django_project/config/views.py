@@ -153,3 +153,49 @@ def get_all_car_makes(request):
         "count": len(DEMO_CAR_MAKES),
         "car_makes": DEMO_CAR_MAKES,
     }, status=200)
+
+
+# Lightweight demonstration sentiment endpoint for a submitted review.
+# This keyword-based example is not a trained machine-learning model.
+POSITIVE_REVIEW_WORDS = {
+    "amazing", "excellent", "fantastic", "good", "great", "helpful",
+    "love", "outstanding", "pleasant", "wonderful",
+}
+NEGATIVE_REVIEW_WORDS = {
+    "awful", "bad", "disappointing", "hate", "horrible", "poor",
+    "terrible", "unhelpful", "worst",
+}
+
+
+@csrf_exempt
+def analyze_review(request):
+    if request.method != "POST":
+        return JsonResponse({"detail": "Use POST with review_text."}, status=405)
+
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JsonResponse({"detail": "Request body must be valid JSON."}, status=400)
+
+    review_text = payload.get("review_text", "")
+    if not isinstance(review_text, str) or not review_text.strip():
+        return JsonResponse({"detail": "review_text must be a non-empty string."}, status=400)
+
+    words = {
+        word.strip(".,!?;:()[]{}\"'").casefold()
+        for word in review_text.split()
+    }
+    positive_hits = len(words & POSITIVE_REVIEW_WORDS)
+    negative_hits = len(words & NEGATIVE_REVIEW_WORDS)
+
+    if positive_hits > negative_hits:
+        sentiment = "positive"
+    elif negative_hits > positive_hits:
+        sentiment = "negative"
+    else:
+        sentiment = "neutral"
+
+    return JsonResponse({
+        "review_text": review_text,
+        "sentiment": sentiment,
+    }, status=200)
