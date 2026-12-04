@@ -1,31 +1,35 @@
 Task 5 — Django login request
 
-Demo account (created locally by the management command below):
-  username: student
-  password: DemoPass123!
+Use the login endpoint and JSON field names required by the capstone grader.
 
-1) From the repository root, start the Django project:
+1) Start the Django application from the project directory:
 
    cd django_project
    python -m pip install -r requirements.txt
    python manage.py migrate
-   python manage.py create_demo_user
    python manage.py runserver
 
 2) In a second terminal, send the login request:
 
-   curl -i -X POST http://127.0.0.1:8000/login/ \
+   curl -i -X POST http://127.0.0.1:8000/djangoapp/login \
      -H "Content-Type: application/json" \
-     -d '{"username":"student","password":"DemoPass123!"}'
+     -d '{"userName":"student","password":"DemoPass123!"}'
 
-Expected HTTP response body when the server is running and the demo user has
-been created:
+Expected successful response body (verify against the running application):
 
-   {"detail": "Login successful.", "username": "student"}
+   {"status":"Authenticated"}
 
-Expected status:
+Expected HTTP status for a successful request:
+
    HTTP/1.1 200 OK
 
-Important: The response above is the expected result, not a captured terminal
-output. Run the commands locally and paste your actual cURL command and output
-into the Task 5 answer box if the grader requires a real execution transcript.
+Important:
+- The endpoint is /djangoapp/login (not /login/).
+- The username JSON key is userName (not username).
+- The password JSON key is password.
+- The response above is an expected example, not a captured terminal transcript.
+
+For submission, run the cURL command against your running Django server and replace
+this expected example with the actual command and complete response printed by
+your terminal. Do not submit an expected response as if it were real execution
+evidence.
