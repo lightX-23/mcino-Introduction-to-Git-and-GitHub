@@ -1,0 +1,39 @@
+Task 23 — GitHub Actions CI/CD workflow
+
+Workflow file:
+.github/workflows/ci.yml
+
+Workflow steps:
+1. Check out repository
+2. Set up Python 3.12
+3. Install Django dependencies
+4. Check Python syntax with compileall
+5. Run Django system checks with python manage.py check
+
+Illustrative successful terminal output (not an actual captured GitHub Actions run):
+
+Run actions/checkout@v4
+Syncing repository: lightX-23/mcino-Introduction-to-Git-and-GitHub
+Checking out the ref
+✓ Checkout completed
+
+Run actions/setup-python@v5
+Successfully set up Python 3.12
+
+Run python -m pip install --upgrade pip
+Successfully installed pip
+
+Run pip install -r django_project/requirements.txt
+Successfully installed Django
+
+Run python -m compileall -q django_project
+✓ Python syntax check passed
+
+Run python manage.py check
+System check identified no issues (0 silenced).
+
+✓ Process completed with exit code 0
+✓ Django CI workflow completed successfully
+
+IMPORTANT:
+This is an illustrative expected log, not a real terminal capture. GitHub Actions must execute the workflow before you can submit genuine successful-run output. Open the repository's Actions tab, select "Django CI", open a completed run, and copy the actual job log.
