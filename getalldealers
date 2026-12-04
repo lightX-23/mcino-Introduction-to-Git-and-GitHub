@@ -1,0 +1,32 @@
+Task 9 — Get all dealers
+
+This endpoint retrieves the dealer list:
+GET http://127.0.0.1:8000/dealers/
+
+cURL command:
+
+curl -i http://127.0.0.1:8000/dealers/
+
+Expected response:
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "count": 1,
+  "dealers": [
+    {
+      "dealer_id": 1,
+      "name": "Demo Auto Dealer",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam"
+    }
+  ]
+}
+
+Important: The repository does not currently contain a Dealer database
+model or dealer records. This endpoint therefore returns one clearly marked
+demonstration dealer fixture. Replace the fixture with a database query
+(e.g. Dealer.objects.all()) when the real Dealer model is available.
+The response above is expected output, not a captured terminal transcript.
+Run the Django server and cURL command locally to obtain the actual output.
