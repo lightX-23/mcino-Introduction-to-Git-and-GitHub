@@ -86,8 +86,9 @@ DEMO_DEALERS = [
     {
         "dealer_id": 1,
         "name": "Demo Auto Dealer",
-        "city": "Ho Chi Minh City",
-        "country": "Vietnam",
+        "city": "Topeka",
+        "state": "Kansas",
+        "country": "USA",
     },
 ]
 
@@ -117,3 +118,18 @@ def get_dealer_by_id(request, dealer_id):
         )
 
     return JsonResponse(dealer, status=200)
+
+
+def get_dealers_by_state(request, state):
+    if request.method != "GET":
+        return JsonResponse({"detail": "Use GET to retrieve dealers by state."}, status=405)
+
+    matching_dealers = [
+        dealer for dealer in DEMO_DEALERS
+        if dealer.get("state", "").casefold() == state.casefold()
+    ]
+    return JsonResponse({
+        "state": state,
+        "count": len(matching_dealers),
+        "dealers": matching_dealers,
+    }, status=200)
