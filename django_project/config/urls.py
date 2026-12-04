@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from .views import home, login_user, logout_user, get_dealer_reviews, get_all_dealers, get_dealer_by_id, get_dealers_by_state
+from .views import home, login_user, logout_user, get_dealer_reviews, get_all_dealers, get_dealer_by_id, get_dealers_by_state, get_all_car_makes
 
 urlpatterns = [
     path("", home, name="home"),
@@ -10,5 +10,6 @@ urlpatterns = [
     path("dealers/", get_all_dealers, name="all-dealers"),
     path("dealers/<int:dealer_id>/", get_dealer_by_id, name="dealer-by-id"),
     path("dealers/state/<str:state>/", get_dealers_by_state, name="dealers-by-state"),
+    path("car-makes/", get_all_car_makes, name="all-car-makes"),
     path("admin/", admin.site.urls),
 ]
