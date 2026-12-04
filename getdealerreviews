@@ -1,0 +1,44 @@
+Task 8 — Get dealer reviews
+
+This endpoint accepts any integer dealer ID:
+GET http://127.0.0.1:8000/dealer/<dealer_id>/reviews/
+
+Example request for dealer ID 1 (Windows PowerShell / Command Prompt):
+
+curl -i http://127.0.0.1:8000/dealer/1/reviews/
+
+Expected response:
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "dealer_id": 1,
+  "count": 2,
+  "reviews": [
+    {
+      "review_id": 1,
+      "dealer_id": 1,
+      "reviewer": "Alex",
+      "rating": 5,
+      "comment": "Helpful staff and a smooth buying experience."
+    },
+    {
+      "review_id": 2,
+      "dealer_id": 1,
+      "reviewer": "Jamie",
+      "rating": 4,
+      "comment": "Good service and clear communication."
+    }
+  ]
+}
+
+For another dealer, replace 1 in the URL with that dealer's numeric ID.
+IDs without demonstration review data return count 0 and an empty reviews array.
+
+Important: This repository did not contain Dealer/Review database models, so
+the endpoint currently uses clearly marked demonstration fixture data for
+dealer ID 1. The response above is expected output, not a captured terminal
+transcript. Run the Django server and cURL command locally to obtain the
+actual output. Real dealer reviews require connecting the endpoint to the
+application's database models.
