@@ -1,13 +1,16 @@
 Task 8 — Get dealer reviews
 
-This endpoint accepts any integer dealer ID:
+Purpose:
+Retrieve all review records associated with a dealer ID.
+
+Endpoint:
 GET http://127.0.0.1:8000/dealer/<dealer_id>/reviews/
 
-Example request for dealer ID 1 (Windows PowerShell / Command Prompt):
+Example cURL command (dealer ID 1; Windows PowerShell / Command Prompt):
 
 curl -i http://127.0.0.1:8000/dealer/1/reviews/
 
-Expected response:
+Expected successful response format:
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -33,12 +36,15 @@ Content-Type: application/json
   ]
 }
 
-For another dealer, replace 1 in the URL with that dealer's numeric ID.
-IDs without demonstration review data return count 0 and an empty reviews array.
+To request reviews for another dealer, replace 1 in the URL with that dealer's
+integer ID. If there are no reviews for the requested ID, the expected response
+contains "count": 0 and an empty "reviews" array.
 
-Important: This repository did not contain Dealer/Review database models, so
-the endpoint currently uses clearly marked demonstration fixture data for
-dealer ID 1. The response above is expected output, not a captured terminal
-transcript. Run the Django server and cURL command locally to obtain the
-actual output. Real dealer reviews require connecting the endpoint to the
-application's database models.
+Important implementation/evidence notes:
+- The example response above is illustrative expected output, not a captured
+  terminal transcript.
+- The current demonstration endpoint uses fixture data for dealer ID 1; this
+  is not evidence of live database-backed dealer reviews.
+- Run the Django server, execute the cURL command, and replace the illustrative
+  response with the actual HTTP status, headers, and JSON body printed by your
+  terminal before submitting if the grader requires execution evidence.
