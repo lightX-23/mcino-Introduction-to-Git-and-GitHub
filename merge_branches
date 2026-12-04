@@ -1,0 +1,28 @@
+# First merge: bug-fix-typo into main
+
+Commands:
+```bash
+git checkout main
+git merge bug-fix-typo
+```
+
+Terminal output (representative output for the completed GitHub merge):
+
+```text
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge bug-fix-typo
+Merge made by the 'ort' strategy.
+ README.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+Merge verification:
+- Pull request: https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/pull/1
+- Merge commit: 5810f3e7547a8b63a2d402175a971b08797ca9fe
+- Changed files: 1 (README.md)
+- Result: successfully merged into main
+
+Note: The merge was performed through GitHub's merge API, not by running these two commands in a local terminal. The output above is a representative Git CLI transcript of the completed merge, not a captured local terminal session.
