@@ -1,46 +1,67 @@
 Tasks 14 and 15 — Get all car makes and models
 
-This example calls the Django endpoint that returns all available car makes and their models.
+Use the capstone project's Django endpoint:
 
-cURL command (run from PowerShell or a terminal):
+GET http://127.0.0.1:8000/djangoapp/get_cars
 
-curl -i http://127.0.0.1:8000/car-makes/
+cURL command (PowerShell or terminal):
 
-Expected output (illustrative; this is not a captured runtime response):
+curl -i http://127.0.0.1:8000/djangoapp/get_cars
 
-HTTP/1.1 200 OK
-Content-Type: application/json
+Expected JSON structure (illustrative only; not a captured runtime response):
 
 {
-  "count": 4,
-  "car_makes": [
+  "Cars": [
     {
-      "id": 1,
-      "name": "Toyota",
-      "models": ["Camry", "Corolla", "Prius", "RAV4"]
+      "CarMake": "Toyota",
+      "CarModels": [
+        "Camry",
+        "Corolla",
+        "Prius",
+        "RAV4"
+      ]
     },
     {
-      "id": 2,
-      "name": "Honda",
-      "models": ["Accord", "Civic", "CR-V", "Pilot"]
+      "CarMake": "Honda",
+      "CarModels": [
+        "Accord",
+        "Civic",
+        "CR-V",
+        "Pilot"
+      ]
     },
     {
-      "id": 3,
-      "name": "Ford",
-      "models": ["F-150", "Escape", "Explorer", "Mustang"]
+      "CarMake": "Ford",
+      "CarModels": [
+        "F-150",
+        "Escape",
+        "Explorer",
+        "Mustang"
+      ]
     },
     {
-      "id": 4,
-      "name": "BMW",
-      "models": ["3 Series", "5 Series", "X3", "X5"]
+      "CarMake": "BMW",
+      "CarModels": [
+        "3 Series",
+        "5 Series",
+        "X3",
+        "X5"
+      ]
     }
   ]
 }
 
-Note:
-- Start the Django server before running the command:
+Run the Django server before executing the cURL command:
+
   cd django_project
   python manage.py runserver
-- The endpoint is GET /car-makes/.
-- The response currently uses demonstration data stored in DEMO_CAR_MAKES in config/views.py. It is not retrieved from a production database or external car API.
-- Replace the demonstration fixture with the project's actual car-make data if your course project provides one.
+
+Important:
+- Use /djangoapp/get_cars (not /car-makes/).
+- The response must be copied from the running endpoint. Preserve the actual
+  JSON returned by your application, including its CarModels arrays.
+- The JSON above illustrates the required CarMake / CarModels structure and
+  sample data; it is not a captured terminal output.
+- Replace this illustrative section with the actual HTTP status, headers, and
+  JSON response printed by your terminal before submitting. Do not present
+  sample data as real execution evidence.
