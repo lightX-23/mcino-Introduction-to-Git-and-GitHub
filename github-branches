@@ -7,15 +7,15 @@ git branch -a
 
 Branch listing and status:
 ```text
-  bug-fix-revert  [exists; created from main; no commits ahead of main]
+  bug-fix-revert  [exists; created from main; no unique commits; behind main]
   bug-fix-typo    [exists; merged into main by pull request #1]
 * main            [default branch]
 ```
 
 Branch details verified from GitHub:
-- `main` — default branch; commit `38158b5`.
+- `main` — default branch; current repository branch.
 - `bug-fix-typo` — commit `f1b89c2`; source branch of merged PR #1.
-- `bug-fix-revert` — commit `38158b5`; created from `main`, currently points to the same commit as `main`.
+- `bug-fix-revert` — commit `38158b5`; created from `main`; has no unique commits and points to an earlier commit in the main branch history.
 - All three branches exist and none is protected.
 
 Verification source:
