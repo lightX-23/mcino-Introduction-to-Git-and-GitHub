@@ -2,11 +2,10 @@
 
 Command:
 ```bash
-curl -s https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub/pulls/1
+curl -s https://api.github.com/repos/lightX-23/mcino-Introduction-to-Git-and-GitHub/pulls/1 | jq '{number, state, title, merged, head: {ref: .head.ref, repo: {full_name: .head.repo.full_name, fork: .head.repo.fork, parent: .head.repo.parent.full_name}}, base: {ref: .base.ref, repo: .base.repo.full_name}}'
 ```
 
-Terminal output (selected fields from the verified pull request):
-
+Verified GitHub API response (selected fields):
 ```json
 {
   "number": 1,
@@ -17,21 +16,20 @@ Terminal output (selected fields from the verified pull request):
     "ref": "bug-fix-typo",
     "repo": {
       "full_name": "lightX-23/mcino-Introduction-to-Git-and-GitHub",
-      "fork": true
+      "fork": true,
+      "parent": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
     }
   },
   "base": {
     "ref": "main",
-    "repo": {
-      "full_name": "lightX-23/mcino-Introduction-to-Git-and-GitHub"
-    }
+    "repo": "lightX-23/mcino-Introduction-to-Git-and-GitHub"
   }
 }
 ```
 
-Verification:
-- Pull request: https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/pull/1
-- The pull request was created from the forked repository `lightX-23/mcino-Introduction-to-Git-and-GitHub`.
-- Its parent repository is `ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub`.
+Pull request:
+https://github.com/lightX-23/mcino-Introduction-to-Git-and-GitHub/pull/1
 
-Note: The PR metadata and merged status were verified through GitHub. The JSON above is a selected-field representation for readability, not the verbatim response captured by running curl in a terminal.
+The GitHub API confirms that PR #1 is merged and that its head branch, `bug-fix-typo`, belongs to the fork `lightX-23/mcino-Introduction-to-Git-and-GitHub`. The fork's parent is `ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub`.
+
+Note: The repository API data above was retrieved and verified through the GitHub integration. A local shell `curl` execution could not be performed in this environment, so this is not represented as a captured local terminal session.
